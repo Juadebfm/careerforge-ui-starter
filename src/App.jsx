@@ -1,26 +1,29 @@
-import SignIn from "./pages/SignIn.jsx";
-import SignUp from "./pages/SignUp.jsx";
-import ForgotPassword from "./pages/ForgotPassword.jsx";
-import VerifyCode from "./pages/VerifyCode.jsx";
-import ResetPassword from "./pages/ResetPassword.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
+import { useState } from "react";
+import { BrowserRouter, Route, Routes, useNavigate } from "react-router";
+import SignIn from "./pages/SignIn";
+import ClassLayout, { ClassHome } from "./lessons/dec19/ClassLayout";
 
+function CareerForgeRoutes() {
+  const navigate = useNavigate();
+  const [verification, setVerification] = useState();
+  //2 more effect functions
 
+  // 5 resuable function
 
-const screens = {
-  "/login": SignIn,
-  "/signup": SignUp,
-  "/forgot-password": ForgotPassword,
-  "/verify": VerifyCode,
-  "/reset-password": ResetPassword,
-  "/dashboard": Dashboard,
-};
+  return (
+    <>
+      {/* handles all normal dashboard pages */}
+      <Routes>
+        <Route path="/login" element={<SignIn />} />
+      </Routes>
 
-function changeScreen(path) {
-  window.location.assign(path);
-}
-
-export default function App() {
-  const Screen = screens[window.location.pathname] ?? SignIn;
-  return <Screen changeScreen={changeScreen} />;
+      <Routes>
+        <Route path="/class/19-dec" element={<ClassLayout />}>
+          <Route index element={<ClassHome />} />
+          <Route path="state" element={<StateLesson />} />
+          <Route path="forms" element={<FormLesson />} />
+        </Route>
+      </Routes>
+    </>
+  );
 }
